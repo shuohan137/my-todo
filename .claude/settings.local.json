@@ -1,5 +1,12 @@
 {
   "skillOverrides": {
     "daily-report": "name-only"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(winget list *)",
+      "Bash(scoop list *)",
+      "Bash(choco list *)"
+    ]
   }
 }

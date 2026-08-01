@@ -13,7 +13,7 @@ function findItemIndex(items, dishId, specKey) {
 function checkStoreConflict(storeId) {
   var items = loadCart();
   if (items.length === 0) return false;
-  return items.some(function(item) { return item.storeId && item.storeId !== storeId; });
+  return items.some(function(item) { return !item.storeId || item.storeId !== storeId; });
 }
 
 // 获取购物车所属门店ID
