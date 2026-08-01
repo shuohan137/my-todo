@@ -93,6 +93,7 @@ Page({
 
   // 提交预订
   onSubmit: function() {
+    if (this.data.submitting) return;
     var form = this.data.form;
     if (!form.name.trim()) { wx.showToast({ title: '请输入预订人姓名', icon: 'none' }); return; }
     if (!form.phone.trim() || !/^1[3-9]\d{9}$/.test(form.phone.trim())) { wx.showToast({ title: '请输入有效手机号', icon: 'none' }); return; }
@@ -104,24 +105,29 @@ Page({
 
     // 模拟提交
     setTimeout(function() {
-      var reservation = mockData.createReservation({
-        storeId: app.globalData.currentStore._id,
-        storeName: app.globalData.currentStore.name,
-        tableId: self.data.selectedTable._id,
-        tableName: self.data.selectedTable.name,
-        name: form.name.trim(),
-        phone: form.phone.trim(),
-        date: form.date,
-        time: form.time,
-        guests: form.guests,
-        remark: form.remark.trim()
-      });
+      try {
+        var reservation = mockData.createReservation({
+          storeId: app.globalData.currentStore._id,
+          storeName: app.globalData.currentStore.name,
+          tableId: self.data.selectedTable._id,
+          tableName: self.data.selectedTable.name,
+          name: form.name.trim(),
+          phone: form.phone.trim(),
+          date: form.date,
+          time: form.time,
+          guests: form.guests,
+          remark: form.remark.trim()
+        });
 
-      self.setData({
-        submitting: false,
-        reserved: true,
-        reservationId: reservation._id
-      });
+        self.setData({
+          submitting: false,
+          reserved: true,
+          reservationId: reservation._id
+        });
+      } catch (e) {
+        self.setData({ submitting: false });
+        wx.showToast({ title: '预订失败，请重试', icon: 'none' });
+      }
     }, 800);
   },
 

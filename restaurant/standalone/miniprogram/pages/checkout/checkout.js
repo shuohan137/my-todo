@@ -44,6 +44,7 @@ Page({
   onModeChange: function(e) {
     this.setData({ orderMode: e.currentTarget.dataset.mode });
     getApp().setOrderMode(e.currentTarget.dataset.mode);
+    this.loadCart();
   },
   onTableNoInput: function(e) { this.setData({ tableNo: e.detail.value }); },
 
@@ -63,6 +64,7 @@ Page({
   onAddressCancel: function() { this.setData({ showAddressForm: false }); },
 
   onSubmitOrder: function() {
+    if (this.data.submitting) return;
     if (this.data.orderMode === 'takeout' && !this.data.selectedAddress) { wx.showToast({ title: '请选择收货地址', icon: 'none' }); return; }
     if (this.data.orderMode === 'dine_in' && !this.data.tableNo.trim()) { wx.showToast({ title: '请输入桌号', icon: 'none' }); return; }
     this.setData({ submitting: true });
