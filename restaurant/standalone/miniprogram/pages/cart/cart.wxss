@@ -1,0 +1,46 @@
+/* 购物车页 — Figma对齐版 */
+.page { display: flex; flex-direction: column; height: 100vh; background: #F7F7F7; }
+
+.cart-header { background: #FFFFFF; padding: 24rpx 28rpx; border-bottom: 1rpx solid #F0F0F0; }
+.back-btn { width: 56rpx; height: 56rpx; display: flex; align-items: center; justify-content: center; color: #1A1A1A; }
+.cart-title { font-size: 32rpx; font-weight: 700; color: #1A1A1A; }
+
+.cart-body { flex: 1; overflow-y: auto; }
+
+/* 地址行 */
+.addr-row { background: #FFFFFF; margin: 20rpx 0 0; padding: 24rpx 28rpx; display: flex; align-items: center; gap: 20rpx; }
+.addr-text { font-size: 26rpx; font-weight: 600; color: #1A1A1A; display: block; }
+.addr-contact { font-size: 22rpx; color: #888; margin-left: 12rpx; }
+
+/* 店铺标签 */
+.shop-label { background: #FFFFFF; margin: 20rpx 0 0; padding: 24rpx 28rpx 0; font-size: 24rpx; font-weight: 600; color: #888; }
+
+/* 菜品列表 */
+.cart-items { background: #FFFFFF; padding: 0 28rpx; }
+.cart-item { display: flex; align-items: center; gap: 20rpx; padding: 24rpx 0; border-bottom: 1rpx solid #F0F0F0; }
+.cart-item:last-child { border-bottom: none; }
+.cart-item-img { width: 104rpx; height: 104rpx; border-radius: 16rpx; background: #FFF0EB; display: flex; align-items: center; justify-content: center; font-size: 36rpx; color: #FF5722; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-size: 26rpx; font-weight: 600; color: #1A1A1A; display: block; margin-bottom: 6rpx; }
+.cart-item-price { font-size: 28rpx; font-weight: 700; }
+
+/* 步进器 (复用) */
+.stepper { display: flex; align-items: center; gap: 12rpx; }
+.stepper-btn { width: 48rpx; height: 48rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32rpx; line-height: 1; font-weight: 300; }
+.stepper-btn.minus { border: 3rpx solid #FF5722; background: #fff; color: #FF5722; }
+.stepper-btn.plus { width: 52rpx; height: 52rpx; border: none; background: #FF5722; color: #fff; font-size: 36rpx; }
+.stepper-num { font-size: 28rpx; font-weight: 700; color: #1A1A1A; min-width: 32rpx; text-align: center; }
+
+/* 备注 */
+.remark-row { background: #FFFFFF; margin: 20rpx 0 0; padding: 24rpx 28rpx; display: flex; align-items: center; gap: 16rpx; }
+.remark-input { flex: 1; border: none; outline: none; font-size: 24rpx; color: #888; background: transparent; }
+
+/* 费用 */
+.fee-section { background: #FFFFFF; margin: 20rpx 0 0; padding: 24rpx 28rpx; }
+.fee-row { padding: 12rpx 0; font-size: 26rpx; }
+.fee-divider { height: 1rpx; background: #F0F0F0; margin: 16rpx 0; }
+
+/* 底部 */
+.cart-bottom { background: #FFFFFF; padding: 20rpx 28rpx 40rpx; border-top: 1rpx solid #F0F0F0; }
+.free-tip { font-size: 22rpx; color: #888; margin-bottom: 16rpx; text-align: center; }
+.submit-btn { width: 100%; font-size: 32rpx; }

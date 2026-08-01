@@ -1,0 +1,21 @@
+.emptyState {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--text-secondary);
+}
+
+.emptyIcon {
+  font-size: 56px;
+  margin-bottom: 12px;
+  opacity: 0.8;
+}
+
+.text {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #b0b7c3;
+}

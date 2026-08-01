@@ -1,0 +1,54 @@
+<!-- 购物车页 -->
+<view class="page">
+
+  <!-- 头部 -->
+  <view class="cart-header flex-between">
+    <text class="text-lg text-bold">购物车 ({{totalCount}})</text>
+    <text class="clear-btn" bindtap="onClearCart">清空</text>
+  </view>
+
+  <!-- 购物车列表 -->
+  <view wx:if="{{cartItems.length > 0}}" class="cart-list">
+    <view
+      wx:for="{{cartItems}}"
+      wx:key="dishId"
+      class="cart-item {{currentSwipeIndex === index ? 'swiped' : ''}}"
+      data-index="{{index}}"
+      bindtouchstart="onTouchStart"
+      bindtouchend="onTouchEnd"
+    >
+      <view class="item-content">
+        <image class="item-img" src="{{item.image || '/images/default-dish.png'}}" mode="aspectFill" />
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-spec text-sm text-gray" wx:if="{{item.specText}}">{{item.specText}}</text>
+          <view class="item-bottom flex-between">
+            <text class="item-price text-price">¥{{(item.price / 100).toFixed(2)}}</text>
+            <view class="quantity-ctrl">
+              <view class="qty-btn" data-index="{{index}}" bindtap="onDecrease">-</view>
+              <text class="qty-num">{{item.quantity}}</text>
+              <view class="qty-btn" data-index="{{index}}" bindtap="onIncrease">+</view>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="delete-btn" data-index="{{index}}" bindtap="onSwipeDelete">删除</view>
+    </view>
+  </view>
+
+  <!-- 空购物车 -->
+  <view wx:else class="empty-tip">
+    <text>购物车是空的</text>
+    <view class="btn-outline mt-20" bindtap="onContinueOrder">去点餐</view>
+  </view>
+
+  <!-- 底部结算栏 -->
+  <view wx:if="{{cartItems.length > 0}}" class="bottom-bar flex-between">
+    <view class="total-info">
+      <text class="total-label">合计：</text>
+      <text class="total-price text-price">¥{{(totalPrice / 100).toFixed(2)}}</text>
+      <text class="delivery-tip" wx:if="{{orderMode === 'takeout'}}">（不含配送费）</text>
+    </view>
+    <view class="checkout-btn btn-primary" bindtap="onCheckout">去结算</view>
+  </view>
+</view>

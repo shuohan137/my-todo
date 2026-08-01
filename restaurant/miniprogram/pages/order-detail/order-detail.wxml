@@ -1,0 +1,61 @@
+<!-- 订单详情 -->
+<view class="page" wx:if="{{order}}">
+
+  <!-- 订单状态 -->
+  <view class="status-section">
+    <text class="status-text">{{util.getOrderStatusText(order.status) || ''}}</text>
+    <text class="status-desc" wx:if="{{order.status === 'paid'}}">等待商家接单</text>
+    <text class="status-desc" wx:if="{{order.status === 'accepted'}}">商家正在为您制作</text>
+    <text class="status-desc" wx:if="{{order.status === 'ready' || order.status === 'delivering'}}">即将送达，请耐心等待</text>
+    <text class="status-desc" wx:if="{{order.status === 'completed'}}">感谢您的光临</text>
+  </view>
+
+  <!-- 就餐信息 -->
+  <view class="section card">
+    <view class="info-row flex-between">
+      <text class="text-gray">就餐方式</text>
+      <text>{{order.mode === 'dine_in' ? '堂食' : '外卖'}}</text>
+    </view>
+    <view wx:if="{{order.tableNo}}" class="info-row flex-between">
+      <text class="text-gray">桌号</text>
+      <text>{{order.tableNo}}</text>
+    </view>
+    <view wx:if="{{order.address}}" class="info-row flex-between">
+      <text class="text-gray">收货地址</text>
+      <text>{{order.address.detail}}</text>
+    </view>
+    <view wx:if="{{order.remark}}" class="info-row flex-between">
+      <text class="text-gray">备注</text>
+      <text>{{order.remark}}</text>
+    </view>
+    <view class="info-row flex-between">
+      <text class="text-gray">下单时间</text>
+      <text>{{util.formatTime(order.createTime) || ''}}</text>
+    </view>
+  </view>
+
+  <!-- 菜品明细 -->
+  <view class="section card">
+    <text class="section-title">订单明细</text>
+    <view wx:for="{{order.items}}" wx:key="dishId" class="dish-row flex-between">
+      <view>
+        <text>{{item.name}}</text>
+        <text wx:if="{{item.specText}}" class="text-sm text-gray"> / {{item.specText}}</text>
+      </view>
+      <view>
+        <text class="text-gray">x{{item.quantity}}</text>
+        <text class="ml-20">¥{{(item.price / 100).toFixed(2)}}</text>
+      </view>
+    </view>
+    <view class="divider"></view>
+    <view class="flex-between">
+      <text class="text-bold">合计</text>
+      <text class="text-price text-lg text-bold">¥{{(order.totalPrice / 100).toFixed(2)}}</text>
+    </view>
+  </view>
+
+  <!-- 取消订单按钮 -->
+  <view wx:if="{{order.status === 'paid'}}" class="action-section">
+    <button class="btn-outline cancel-btn" bindtap="onCancelOrder">取消订单</button>
+  </view>
+</view>

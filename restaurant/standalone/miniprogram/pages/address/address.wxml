@@ -1,0 +1,39 @@
+<!-- 地址管理 -->
+<view class="page">
+  <view wx:if="{{addresses.length > 0}}" class="address-list">
+    <view wx:for="{{addresses}}" wx:key="_id" class="address-card card {{isSelectMode ? 'selectable' : ''}}" data-index="{{index}}" bindtap="onSelectAddress">
+      <view class="flex-between">
+        <view class="flex" style="align-items:center;gap:10rpx;flex-wrap:wrap;">
+          <text class="addr-name">{{item.name}}</text>
+          <text class="addr-phone text-gray">{{item.phone}}</text>
+          <text wx:if="{{item.tag}}" class="addr-tag">{{item.tag}}</text>
+          <text wx:if="{{item.isDefault}}" class="addr-default">默认</text>
+        </view>
+        <text wx:if="{{isSelectMode}}" class="arrow">›</text>
+      </view>
+      <text class="addr-detail text-sm text-gray">{{item.detail}}</text>
+
+      <view wx:if="{{!isSelectMode}}" class="addr-actions mt-10">
+        <text class="action-link" data-index="{{index}}" bindtap="onSetDefault">
+          {{item.isDefault ? '默认地址' : '设为默认'}}
+        </text>
+        <text class="action-link" data-index="{{index}}" bindtap="onEditAddress">编辑</text>
+        <text class="action-link delete" data-index="{{index}}" bindtap="onDeleteAddress">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-tip"><text>暂无收货地址</text></view>
+
+  <!-- 新增/编辑地址表单 -->
+  <address-form
+    visible="{{showForm}}"
+    editAddress="{{editingAddress}}"
+    bind:save="onAddressSave"
+    bind:cancel="onAddressCancel"
+  />
+
+  <view wx:if="{{!isSelectMode}}" class="add-btn-wrap">
+    <button class="btn-primary" bindtap="onAddAddress">+ 新增地址</button>
+  </view>
+</view>

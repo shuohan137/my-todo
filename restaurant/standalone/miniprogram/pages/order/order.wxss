@@ -1,0 +1,24 @@
+/* 订单中心 — Figma对齐版 */
+.page { display: flex; flex-direction: column; height: 100vh; background: #F7F7F7; }
+
+.order-header { background: #FFFFFF; padding: 24rpx 28rpx; border-bottom: 1rpx solid #F0F0F0; }
+.order-title { font-size: 32rpx; font-weight: 700; color: #1A1A1A; }
+
+.success-banner { margin: 20rpx 28rpx 0; background: #E8F5E9; border-radius: 20rpx; padding: 24rpx 28rpx; display: flex; align-items: center; gap: 16rpx; }
+
+.order-body { flex: 1; padding: 20rpx 28rpx; overflow-y: auto; }
+
+.order-card { background: #FFFFFF; margin-bottom: 20rpx; padding: 28rpx; }
+
+.order-shop { font-size: 26rpx; font-weight: 700; color: #1A1A1A; display: block; }
+.order-id { display: block; margin-top: 4rpx; }
+
+.order-status { font-size: 24rpx; font-weight: 600; }
+.status-accepted { color: #FFA000; }
+.status-completed { color: #4CAF50; }
+.status-cancelled { color: #888; }
+.status-paid { color: #FFA000; }
+
+.order-dish-row { padding: 8rpx 0; }
+
+.reorder-btn { background: #FFF0EB; border: 2rpx solid #FF5722; border-radius: 16rpx; padding: 10rpx 24rpx; font-size: 24rpx; font-weight: 600; color: #FF5722; }

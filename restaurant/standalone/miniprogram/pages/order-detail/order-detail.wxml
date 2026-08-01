@@ -1,0 +1,33 @@
+<!-- 订单详情 — 多门店版 -->
+<wxs src="../../utils/format.wxs" module="fmt" />
+
+<view class="page" wx:if="{{order}}">
+  <view class="status-section">
+    <text class="status-text">订单状态</text>
+    <text class="status-desc" wx:if="{{order.status === 'paid'}}">等待商家接单</text>
+    <text class="status-desc" wx:if="{{order.status === 'accepted'}}">商家正在为您制作</text>
+    <text class="status-desc" wx:if="{{order.status === 'completed'}}">感谢您的光临</text>
+    <text class="status-desc" wx:if="{{order.status === 'cancelled'}}">订单已取消</text>
+  </view>
+
+  <view class="section card">
+    <view class="info-row flex-between"><text class="text-gray">订单编号</text><text>#{{order._id}}</text></view>
+    <view wx:if="{{order.storeName}}" class="info-row flex-between"><text class="text-gray">门店</text><text>{{order.storeName}}</text></view>
+    <view wx:if="{{order.address}}" class="info-row flex-between"><text class="text-gray">收货地址</text><text>{{order.address.detail}}</text></view>
+    <view wx:if="{{order.remark}}" class="info-row flex-between"><text class="text-gray">备注</text><text>{{order.remark}}</text></view>
+  </view>
+
+  <view class="section card">
+    <text class="section-title">订单明细</text>
+    <view wx:for="{{order.items}}" wx:key="dishId" class="dish-row flex-between">
+      <view><text>{{item.name}}</text><text wx:if="{{item.specText}}" class="text-sm text-gray"> / {{item.specText}}</text></view>
+      <view><text class="text-gray">x{{item.quantity}}</text><text class="ml-20">¥{{fmt.formatPrice2(item.price)}}</text></view>
+    </view>
+    <view class="divider"></view>
+    <view class="flex-between"><text class="text-bold">合计</text><text class="text-primary text-bold">¥{{fmt.formatPrice2(order.totalPrice)}}</text></view>
+  </view>
+
+  <view wx:if="{{order.status === 'paid' || order.status === 'accepted'}}" class="action-section">
+    <button class="btn-outline cancel-btn" bindtap="onCancelOrder">取消订单</button>
+  </view>
+</view>

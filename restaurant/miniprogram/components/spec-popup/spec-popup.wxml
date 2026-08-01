@@ -1,0 +1,46 @@
+<!-- SKU规格选择弹窗 -->
+<view class="popup-mask" bindtap="onClose" wx:if="{{dish}}">
+  <view class="popup-content" catchtap="onStopPropagation">
+    <!-- 菜品基本信息 -->
+    <view class="popup-header flex">
+      <image class="dish-img" src="{{dish.image || '/images/default-dish.png'}}" mode="aspectFill" />
+      <view class="dish-info">
+        <text class="dish-name">{{dish.name}}</text>
+        <text class="dish-price text-price">¥{{(currentPrice / 100).toFixed(2)}}</text>
+        <text class="text-sm text-gray">库存充足</text>
+      </view>
+      <view class="close-btn" bindtap="onClose">✕</view>
+    </view>
+
+    <!-- 规格选择区 -->
+    <scroll-view class="spec-body" scroll-y>
+      <view wx:for="{{dish.specs}}" wx:key="name" class="spec-group">
+        <text class="spec-label">{{item.name}}</text>
+        <view class="spec-options">
+          <view
+            wx:for="{{item.options}}"
+            wx:for-item="opt"
+            wx:for-index="optIdx"
+            wx:key="*this"
+            class="spec-opt {{selectedIndexes[dimIndex] === optIdx ? 'active' : ''}}"
+            data-dim-index="{{dimIndex}}"
+            data-opt-index="{{optIdx}}"
+            bindtap="onSpecOptionTap"
+          >{{opt}}</view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 数量选择 + 确认 -->
+    <view class="popup-footer flex-between">
+      <view class="quantity-ctrl">
+        <view class="qty-btn {{quantity <= 1 ? 'disabled' : ''}}" bindtap="onDecrease">-</view>
+        <text class="qty-num">{{quantity}}</text>
+        <view class="qty-btn" bindtap="onIncrease">+</view>
+      </view>
+      <button class="confirm-btn {{canConfirm ? '' : 'disabled'}}" bindtap="onConfirm">
+        加入购物车 ¥{{((currentPrice * quantity) / 100).toFixed(2)}}
+      </button>
+    </view>
+  </view>
+</view>

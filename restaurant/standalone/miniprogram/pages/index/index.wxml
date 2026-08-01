@@ -1,0 +1,110 @@
+<!-- 首页/点餐页 — 多门店版（堂食+外卖） -->
+<wxs src="../../utils/format.wxs" module="fmt" />
+
+<view class="page" wx:if="{{hasStore}}">
+
+  <!-- 门店信息头部 -->
+  <view class="store-header">
+    <view class="flex" style="gap:20rpx;align-items:center;">
+      <view class="store-logo">{{storeInfo.name[0]}}</view>
+      <view style="flex:1;">
+        <view class="flex" style="align-items:center;gap:12rpx;">
+          <text class="store-name">{{storeInfo.name}}</text>
+          <view class="switch-btn" bindtap="onSwitchStore"><text>切换 ›</text></view>
+        </view>
+        <view class="flex" style="gap:12rpx;align-items:center;margin-top:4rpx;">
+          <text class="store-rating">★ {{storeInfo.rating}}</text>
+          <text class="text-sm text-gray">月售 {{storeInfo.monthlySales}}</text>
+          <text class="text-sm text-gray">·</text>
+          <text class="text-sm text-gray">{{storeInfo.deliveryTime}}</text>
+        </view>
+      </view>
+      <view class="store-minorder">
+        <text class="text-sm text-gray">{{orderMode === 'takeout' ? '起送' : '人均'}}</text>
+        <text class="minorder-text">¥{{storeInfo.minOrder}}</text>
+      </view>
+    </view>
+
+    <!-- 公告栏 -->
+    <view class="notice-bar scrollbar-hide" wx:if="{{storeInfo.notices && storeInfo.notices.length > 0}}">
+      <text wx:for="{{storeInfo.notices}}" wx:key="*this" class="notice-item">{{item}}</text>
+    </view>
+
+    <!-- 堂食/外卖切换 + 桌位状态 -->
+    <view class="mode-row">
+      <view class="mode-switch">
+        <view class="mode-tab {{orderMode === 'dine_in' ? 'active' : ''}}" data-mode="dine_in" bindtap="onModeSwitch">🍽️ 堂食</view>
+        <view class="mode-tab {{orderMode === 'takeout' ? 'active' : ''}}" data-mode="takeout" bindtap="onModeSwitch">🛵 外卖</view>
+      </view>
+
+      <!-- 堂食模式下显示桌位状态 -->
+      <view wx:if="{{orderMode === 'dine_in'}}" class="table-status">
+        <view class="flex" style="align-items:center;gap:12rpx;">
+          <view class="status-dot {{hasFreeTable ? 'free' : 'full'}}"></view>
+          <text wx:if="{{hasFreeTable}}" class="table-text">空闲 {{freeTableCount}} 桌</text>
+          <text wx:else class="table-text" style="color:#E53935;">暂无空位</text>
+        </view>
+        <view class="reserve-btn" bindtap="onReserve">预订餐位</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 左右联动菜单 -->
+  <view class="menu-body">
+    <scroll-view class="category-nav scrollbar-hide" scroll-y>
+      <view wx:for="{{categories}}" wx:key="_id" class="cat-item {{activeCategoryId === item._id ? 'active' : ''}}" data-id="{{item._id}}" bindtap="onCategoryTap"><text>{{item.emoji}} {{item.name}}</text></view>
+    </scroll-view>
+
+    <scroll-view class="dish-area scrollbar-hide" scroll-y scroll-into-view="{{scrollIntoCategory ? 'cat-section-' + scrollIntoCategory : ''}}">
+      <block wx:for="{{categories}}" wx:key="_id" wx:for-item="cat">
+        <view class="section-title" id="cat-section-{{cat._id}}">{{cat.emoji}} {{cat.name}}</view>
+
+        <block wx:for="{{allDishes}}" wx:for-item="dish" wx:key="_id">
+          <view wx:if="{{dish.categoryId === cat._id}}" class="dish-card">
+            <view class="dish-img-wrap">
+              <view class="dish-img">{{dish.name[0]}}</view>
+              <view wx:if="{{dish.tag}}" class="dish-tag" style="background:{{dish.tagColor || '#FF5722'}};">{{dish.tag}}</view>
+            </view>
+            <view class="dish-info">
+              <view class="flex" style="align-items:center;gap:8rpx;margin-bottom:6rpx;">
+                <text class="dish-name">{{dish.name}}</text>
+                <text wx:if="{{dish.spicy}}" class="spicy-badge">辣</text>
+              </view>
+              <text class="dish-desc text-sm text-gray">{{dish.desc}}</text>
+              <text class="dish-sold text-sm" style="color:#BBB;">月售 {{dish.sales >= 1000 ? fmt.formatNum(dish.sales) : dish.sales}}</text>
+              <view class="flex-between" style="align-items:center;">
+                <view class="flex" style="align-items:baseline;gap:10rpx;">
+                  <text class="dish-price">¥{{fmt.formatPriceInt(dish.price)}}</text>
+                  <text wx:if="{{dish.original}}" class="dish-original">¥{{fmt.formatPriceInt(dish.original)}}</text>
+                </view>
+                <view class="stepper">
+                  <block wx:for="{{cartItems}}" wx:for-item="ci" wx:key="dishId">
+                    <view wx:if="{{ci.dishId === dish._id}}" class="flex" style="align-items:center;gap:12rpx;">
+                      <view class="stepper-btn minus" data-dish="{{dish}}" catchtap="onDecreaseDish">−</view>
+                      <text class="stepper-num">{{ci.quantity}}</text>
+                    </view>
+                  </block>
+                  <view class="stepper-btn plus" data-dish="{{dish}}" bindtap="onAddToCart">+</view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </block>
+      <view style="height:{{totalCount > 0 ? '120rpx' : '32rpx'}};"></view>
+    </scroll-view>
+  </view>
+
+  <view wx:if="{{totalCount > 0}}" class="cart-bar">
+    <button class="cart-bar-btn" bindtap="goCart">
+      <view class="cart-bar-left">
+        <view class="cart-bar-icon">🛒</view>
+        <text class="cart-bar-badge">{{totalCount}}</text>
+      </view>
+      <text class="cart-bar-label">去结算</text>
+      <text class="cart-bar-price">¥{{fmt.formatPriceInt(totalPrice)}}</text>
+    </button>
+  </view>
+
+  <spec-popup wx:if="{{showSpecPopup}}" dish="{{currentDish}}" bind:confirm="onSpecConfirm" bind:close="onSpecClose" />
+</view>

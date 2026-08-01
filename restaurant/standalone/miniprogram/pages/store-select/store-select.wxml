@@ -1,0 +1,42 @@
+<!-- 门店选择页 -->
+<view class="page">
+  <view class="header">
+    <text class="header-title">老街味道</text>
+    <text class="header-sub">选择您的门店</text>
+  </view>
+
+  <view class="store-list">
+    <view
+      wx:for="{{stores}}"
+      wx:key="_id"
+      class="store-card"
+      data-id="{{item._id}}"
+      bindtap="onSelectStore"
+    >
+      <view class="store-top flex-between">
+        <text class="store-name">{{item.shortName}}</text>
+        <text class="store-rating">★ {{item.rating}}</text>
+      </view>
+      <text class="store-fullname">{{item.name}}</text>
+      <text class="store-addr text-sm text-gray">📍 {{item.address}}</text>
+
+      <view class="flex-between mt-20">
+        <view class="flex" style="gap:12rpx;">
+          <text wx:for="{{item.tags}}" wx:key="*this" wx:for-item="t" class="store-tag">{{t}}</text>
+        </view>
+        <view class="store-meta text-sm text-gray">
+          <text>月售 {{item.monthlySales}}</text>
+          <text style="margin-left:16rpx;">{{item.deliveryTime}}</text>
+        </view>
+      </view>
+
+      <view class="flex-between mt-10" style="padding-top:16rpx;border-top:1rpx solid #F0F0F0;">
+        <view>
+          <text class="text-sm text-gray">起送 ¥{{item.minOrder}}</text>
+          <text class="text-sm text-gray" style="margin-left:24rpx;">{{item.openTime}}-{{item.closeTime}}</text>
+        </view>
+        <view class="enter-btn">进入门店 ›</view>
+      </view>
+    </view>
+  </view>
+</view>

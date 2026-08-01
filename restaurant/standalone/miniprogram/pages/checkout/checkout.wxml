@@ -1,0 +1,87 @@
+<!-- 订单确认页 — 堂食+外卖 -->
+<wxs src="../../utils/format.wxs" module="fmt" />
+
+<view class="page">
+  <view class="checkout-header">
+    <text class="checkout-title">确认订单</text>
+  </view>
+
+  <scroll-view class="checkout-body scrollbar-hide" scroll-y>
+
+    <!-- 就餐方式 -->
+    <view class="addr-section">
+      <text class="section-label">🍽️ 就餐方式</text>
+      <view class="mode-row flex">
+        <view class="mode-option {{orderMode === 'dine_in' ? 'active' : ''}}" data-mode="dine_in" bindtap="onModeChange">堂食</view>
+        <view class="mode-option {{orderMode === 'takeout' ? 'active' : ''}}" data-mode="takeout" bindtap="onModeChange">外卖</view>
+      </view>
+
+      <!-- 堂食：桌号 -->
+      <view wx:if="{{orderMode === 'dine_in'}}" class="mt-20">
+        <text class="section-label">🪑 桌号</text>
+        <input class="form-input" placeholder="请输入桌号（如A01）" value="{{tableNo}}" bindinput="onTableNoInput" />
+      </view>
+
+      <!-- 外卖：地址 -->
+      <view wx:if="{{orderMode === 'takeout'}}">
+        <view wx:if="{{selectedAddress}}" class="addr-card">
+          <view class="flex-between">
+            <view class="flex" style="align-items:center;gap:16rpx;">
+              <text style="font-size:30rpx;font-weight:600;">{{selectedAddress.name}}</text>
+              <text class="text-gray" style="font-size:26rpx;">{{selectedAddress.phone}}</text>
+              <text wx:if="{{selectedAddress.tag}}" class="addr-tag">{{selectedAddress.tag}}</text>
+            </view>
+            <text class="addr-change" bindtap="onAddAddress">更换</text>
+          </view>
+          <text class="addr-detail">{{selectedAddress.detail}}</text>
+        </view>
+        <view wx:else class="addr-empty" bindtap="onAddAddress">
+          <text style="color:#FF5722;">📋 点击添加收货地址</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 菜品列表 -->
+    <view class="items-section">
+      <text class="section-label">{{storeName}}</text>
+      <view wx:for="{{cartItems}}" wx:key="dishId" class="item-row flex-between">
+        <view class="flex" style="align-items:center;gap:16rpx;">
+          <view class="item-thumb">{{item.name[0]}}</view>
+          <view>
+            <text style="font-size:26rpx;font-weight:600;">{{item.name}}</text>
+            <text wx:if="{{item.specText}}" class="text-sm text-gray" style="display:block;">{{item.specText}}</text>
+          </view>
+        </view>
+        <view>
+          <text class="text-gray" style="font-size:24rpx;">x{{item.quantity}}</text>
+          <text style="font-size:28rpx;font-weight:700;margin-left:16rpx;">¥{{fmt.formatPriceInt(item.price)}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="remark-row">
+      <text style="font-size:28rpx;">✏️</text>
+      <input class="remark-input" placeholder="备注口味或特殊要求（选填）" value="{{remark}}" bindinput="onRemarkInput" />
+    </view>
+
+    <!-- 费用明细 -->
+    <view class="fee-section">
+      <view class="fee-row flex-between"><text class="text-gray">商品合计</text><text style="font-weight:600;">¥{{fmt.formatPrice2(totalPrice)}}</text></view>
+      <view wx:if="{{orderMode === 'takeout'}}" class="fee-row flex-between"><text class="text-gray">配送费</text><text style="font-weight:600;color:{{deliveryFee === 0 ? '#4CAF50' : '#1A1A1A'}};">{{deliveryFee === 0 ? '免费' : '¥' + fmt.formatPrice2(deliveryFee)}}</text></view>
+      <view wx:if="{{discount > 0}}" class="fee-row flex-between"><text class="text-gray">满减优惠</text><text style="font-weight:600;color:#4CAF50;">-¥{{fmt.formatPrice2(discount)}}</text></view>
+      <view class="fee-divider"></view>
+      <view class="fee-row flex-between" style="font-size:28rpx;font-weight:700;"><text>实付金额</text><text class="text-primary" style="font-size:36rpx;font-weight:800;">¥{{fmt.formatPrice2(finalPrice)}}</text></view>
+    </view>
+
+    <view style="height:140rpx;"></view>
+  </scroll-view>
+
+  <view class="checkout-bottom">
+    <button class="btn-primary submit-btn" bindtap="onSubmitOrder" loading="{{submitting}}" disabled="{{submitting}}">
+      {{submitting ? '提交中...' : '提交订单 · ¥' + fmt.formatPrice2(finalPrice)}}
+    </button>
+  </view>
+
+  <address-form visible="{{showAddressForm}}" editAddress="{{editingAddress}}" bind:save="onAddressSave" bind:cancel="onAddressCancel" />
+</view>

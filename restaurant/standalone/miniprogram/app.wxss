@@ -1,0 +1,89 @@
+/* 全局样式 — Figma对齐版 */
+
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  color: #1A1A1A;
+  background-color: #F7F7F7;
+  box-sizing: border-box;
+}
+
+.container { padding: 20rpx; }
+
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-col { display: flex; flex-direction: column; }
+
+.text-sm { font-size: 24rpx; }
+.text-md { font-size: 28rpx; }
+.text-lg { font-size: 32rpx; }
+.text-xl { font-size: 36rpx; }
+.text-bold { font-weight: bold; }
+.text-gray { color: #888888; }
+.text-primary { color: #FF5722; }
+.text-price { color: #FF5722; }
+
+.mt-10 { margin-top: 10rpx; }
+.mt-20 { margin-top: 20rpx; }
+.mb-10 { margin-bottom: 10rpx; }
+.mb-20 { margin-bottom: 20rpx; }
+.p-20 { padding: 20rpx; }
+
+.card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #FF5722, #E64A19);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 28rpx;
+  padding: 24rpx 40rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  text-align: center;
+}
+.btn-primary:active { opacity: 0.9; }
+.btn-primary[disabled] { background: #CCCCCC; color: #999999; }
+
+.btn-outline {
+  background: transparent;
+  color: #FF5722;
+  border: 2rpx solid #FF5722;
+  border-radius: 40rpx;
+  padding: 16rpx 36rpx;
+  font-size: 28rpx;
+  text-align: center;
+}
+
+.divider { height: 1rpx; background: #F0F0F0; margin: 16rpx 0; }
+
+.empty-tip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+  color: #CCC;
+  font-size: 28rpx;
+}
+
+.badge {
+  background: #E53935;
+  color: #FFFFFF;
+  border-radius: 50%;
+  min-width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  font-size: 22rpx;
+  text-align: center;
+  padding: 0 8rpx;
+}
+
+/* 滚动条隐藏 */
+.scrollbar-hide::-webkit-scrollbar { display: none; }

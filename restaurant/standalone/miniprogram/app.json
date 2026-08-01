@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/store-select/store-select",
+    "pages/index/index",
+    "pages/order/order",
+    "pages/profile/profile",
+    "pages/cart/cart",
+    "pages/checkout/checkout",
+    "pages/order-detail/order-detail",
+    "pages/address/address",
+    "pages/reserve/reserve",
+    "pages/my-reservations/my-reservations"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FF5722",
+    "navigationBarTitleText": "老街味道",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F7F7F7"
+  },
+  "tabBar": {
+    "color": "#BBBBBB",
+    "selectedColor": "#FF5722",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "点餐" },
+      { "pagePath": "pages/order/order", "text": "订单" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

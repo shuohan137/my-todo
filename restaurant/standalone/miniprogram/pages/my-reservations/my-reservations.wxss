@@ -1,0 +1,22 @@
+/* 我的预约页 */
+.page { display: flex; flex-direction: column; height: 100vh; background: #F7F7F7; }
+
+.page-header { background: #FFFFFF; padding: 24rpx 28rpx; border-bottom: 1rpx solid #F0F0F0; }
+.page-title { font-size: 32rpx; font-weight: 700; color: #1A1A1A; }
+
+.page-body { flex: 1; padding: 20rpx 28rpx; overflow-y: auto; }
+
+.res-card { background: #FFFFFF; margin-bottom: 20rpx; padding: 28rpx; }
+
+.res-table-name { font-size: 30rpx; font-weight: 700; color: #1A1A1A; }
+
+.res-status { font-size: 22rpx; font-weight: 600; padding: 4rpx 14rpx; border-radius: 8rpx; }
+.status-confirmed { background: #E8F5E9; color: #4CAF50; }
+.status-cancelled { background: #F5F5F5; color: #999; }
+
+.res-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16rpx; }
+.res-detail-item { }
+.res-detail-item .text-sm { display: block; margin-bottom: 4rpx; }
+
+.cancel-btn { padding: 10rpx 28rpx; border: 2rpx solid #DDD; border-radius: 40rpx; font-size: 24rpx; color: #999; }
+.cancel-btn:active { background: #FFF1F0; border-color: #E53935; color: #E53935; }

@@ -1,0 +1,37 @@
+/* 订单确认页 — 堂食+外卖 */
+.page { display: flex; flex-direction: column; height: 100vh; background: #F7F7F7; }
+
+.checkout-header { background: #FFFFFF; padding: 24rpx 28rpx; border-bottom: 1rpx solid #F0F0F0; }
+.checkout-title { font-size: 32rpx; font-weight: 700; color: #1A1A1A; }
+
+.checkout-body { flex: 1; overflow-y: auto; }
+
+/* 就餐方式 */
+.mode-row { gap: 20rpx; }
+.mode-option { padding: 16rpx 40rpx; border-radius: 40rpx; border: 2rpx solid #DDD; font-size: 28rpx; color: #666; }
+.mode-option.active { border-color: #FF5722; background: #FFF0EB; color: #FF5722; font-weight: bold; }
+
+.addr-section { background: #FFFFFF; margin: 20rpx 0 0; padding: 24rpx 28rpx; }
+.section-label { font-size: 26rpx; font-weight: 600; color: #888; display: block; margin-bottom: 16rpx; }
+.addr-card { background: #FAFAFA; border-radius: 16rpx; padding: 24rpx; }
+.addr-tag { display: inline-block; padding: 4rpx 14rpx; background: #FFF0EB; color: #FF5722; font-size: 22rpx; border-radius: 8rpx; border: 1rpx solid #FF5722; }
+.addr-change { font-size: 26rpx; color: #FF5722; font-weight: 500; }
+.addr-detail { display: block; font-size: 26rpx; color: #666; margin-top: 12rpx; }
+.addr-empty { padding: 40rpx; text-align: center; background: #FAFAFA; border-radius: 16rpx; border: 2rpx dashed #FFCCBD; }
+
+.form-input { margin-top: 10rpx; padding: 20rpx; background: #F8F8F8; border-radius: 12rpx; font-size: 28rpx; width: 100%; box-sizing: border-box; }
+
+.items-section { background: #FFFFFF; margin: 20rpx 0 0; padding: 24rpx 28rpx; }
+.item-row { padding: 20rpx 0; border-bottom: 1rpx solid #F5F5F5; }
+.item-row:last-child { border-bottom: none; }
+.item-thumb { width: 80rpx; height: 80rpx; border-radius: 14rpx; background: #FFF0EB; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #FF5722; flex-shrink: 0; }
+
+.remark-row { background: #FFFFFF; margin: 20rpx 0 0; padding: 24rpx 28rpx; display: flex; align-items: center; gap: 16rpx; }
+.remark-input { flex: 1; border: none; outline: none; font-size: 24rpx; color: #888; background: transparent; }
+
+.fee-section { background: #FFFFFF; margin: 20rpx 0 0; padding: 24rpx 28rpx; }
+.fee-row { padding: 12rpx 0; font-size: 26rpx; }
+.fee-divider { height: 1rpx; background: #F0F0F0; margin: 16rpx 0; }
+
+.checkout-bottom { background: #FFFFFF; padding: 20rpx 28rpx 40rpx; border-top: 1rpx solid #F0F0F0; }
+.submit-btn { width: 100%; font-size: 32rpx; }

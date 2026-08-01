@@ -1,0 +1,92 @@
+<!-- 首页/点餐页 -->
+<view class="page">
+
+  <!-- 门店信息 + 模式切换 -->
+  <view class="store-header">
+    <view class="store-info">
+      <text class="store-name">{{storeInfo.name}}</text>
+      <text class="store-status {{storeInfo.isOpen ? 'open' : 'closed'}}">
+        {{storeInfo.isOpen ? '营业中' : '已打烊'}}
+      </text>
+      <text class="store-time">营业时间 {{storeInfo.openTime}}-{{storeInfo.closeTime}}</text>
+    </view>
+
+    <!-- 堂食/外卖切换 -->
+    <view class="mode-switch">
+      <view
+        class="mode-tab {{orderMode === 'dine_in' ? 'active' : ''}}"
+        data-mode="dine_in"
+        bindtap="onModeSwitch"
+      >堂食</view>
+      <view
+        class="mode-tab {{orderMode === 'takeout' ? 'active' : ''}}"
+        data-mode="takeout"
+        bindtap="onModeSwitch"
+      >外卖</view>
+    </view>
+  </view>
+
+  <!-- 点餐主体：左右联动 -->
+  <view class="order-body {{!storeInfo.isOpen ? 'disabled' : ''}}">
+    <!-- 左侧分类 -->
+    <scroll-view class="category-nav" scroll-y>
+      <view
+        wx:for="{{categories}}"
+        wx:key="_id"
+        class="category-item {{activeCategoryId === item._id ? 'active' : ''}}"
+        data-id="{{item._id}}"
+        bindtap="onCategoryTap"
+      >{{item.name}}</view>
+    </scroll-view>
+
+    <!-- 右侧菜品列表 -->
+    <scroll-view class="dish-list" scroll-y scroll-into-view="{{scrollToId}}" scroll-with-animation>
+      <view wx:if="{{filteredDishes.length === 0}}" class="empty-tip">该分类暂无菜品</view>
+      <view
+        wx:for="{{filteredDishes}}"
+        wx:key="_id"
+        class="dish-card"
+        id="cat-{{item.categoryId}}"
+      >
+        <image class="dish-img" src="{{item.image || '/images/default-dish.png'}}" mode="aspectFill" />
+        <view class="dish-info">
+          <text class="dish-name">{{item.name}}</text>
+          <text class="dish-sales text-sm text-gray">月售{{item.sales}}</text>
+          <view class="dish-bottom">
+            <text class="dish-price text-price">¥{{util.formatPrice ? '' : ''}}{{(item.price / 100).toFixed(0)}}</text>
+            <view class="add-btn {{!storeInfo.isOpen ? 'disabled' : ''}}" data-dish="{{item}}" bindtap="onAddToCart">
+              <text class="add-icon">+</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部购物车栏 -->
+  <view class="cart-bar" bindtap="onCartBarTap">
+    <view class="cart-icon-wrap">
+      <view class="cart-icon {{totalCount > 0 ? 'has-items' : ''}}">
+        <text wx:if="{{totalCount > 0}}" class="cart-badge">{{totalCount}}</text>
+      </view>
+    </view>
+    <view class="cart-info">
+      <text class="cart-total" wx:if="{{totalPrice > 0}}">¥{{(totalPrice / 100).toFixed(2)}}</text>
+      <text class="cart-total empty" wx:else>购物车是空的</text>
+      <text class="cart-tip" wx:if="{{orderMode === 'takeout' && totalPrice < 2000}}">
+        配送费 ¥5.00 | 起送 ¥20.00
+      </text>
+    </view>
+    <view class="checkout-btn {{totalCount > 0 ? '' : 'disabled'}}">
+      去结算
+    </view>
+  </view>
+
+  <!-- 规格弹窗 -->
+  <spec-popup
+    wx:if="{{showSpecPopup}}"
+    dish="{{currentDish}}"
+    bind:confirm="onSpecConfirm"
+    bind:close="onSpecClose"
+  />
+</view>

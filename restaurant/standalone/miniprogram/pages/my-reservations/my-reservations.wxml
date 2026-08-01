@@ -1,0 +1,59 @@
+<!-- 我的预约页 -->
+<view class="page">
+  <view class="page-header">
+    <text class="page-title">我的预约</text>
+  </view>
+
+  <scroll-view class="page-body scrollbar-hide" scroll-y>
+    <view wx:if="{{reservations.length === 0}}" class="empty-tip">
+      <text style="font-size:80rpx;">📅</text>
+      <text style="margin-top:20rpx;font-size:28rpx;">暂无预约记录</text>
+      <text style="font-size:24rpx;margin-top:8rpx;">去预订一个餐位吧～</text>
+    </view>
+
+    <view wx:for="{{reservations}}" wx:key="_id" class="res-card card">
+      <!-- 状态头 -->
+      <view class="flex-between" style="margin-bottom:20rpx;">
+        <view class="flex" style="align-items:center;gap:12rpx;">
+          <text class="res-table-name">{{item.tableName}}</text>
+          <text wx:if="{{item.status === 'confirmed'}}" class="res-status status-confirmed">已确认</text>
+          <text wx:elif="{{item.status === 'cancelled'}}" class="res-status status-cancelled">已取消</text>
+        </view>
+        <text class="text-sm text-gray">#{{item._id}}</text>
+      </view>
+
+      <!-- 详情 -->
+      <view class="res-detail-grid">
+        <view class="res-detail-item">
+          <text class="text-sm text-gray">门店</text>
+          <text style="font-size:26rpx;font-weight:500;">{{item.storeName}}</text>
+        </view>
+        <view class="res-detail-item">
+          <text class="text-sm text-gray">预订人</text>
+          <text style="font-size:26rpx;font-weight:500;">{{item.name}}</text>
+        </view>
+        <view class="res-detail-item">
+          <text class="text-sm text-gray">电话</text>
+          <text style="font-size:26rpx;font-weight:500;">{{item.phone}}</text>
+        </view>
+        <view class="res-detail-item">
+          <text class="text-sm text-gray">日期</text>
+          <text style="font-size:26rpx;font-weight:500;">{{item.date}} {{item.time}}</text>
+        </view>
+        <view class="res-detail-item">
+          <text class="text-sm text-gray">人数</text>
+          <text style="font-size:26rpx;font-weight:500;">{{item.guests}} 人</text>
+        </view>
+        <view wx:if="{{item.remark}}" class="res-detail-item" style="grid-column: span 2;">
+          <text class="text-sm text-gray">备注</text>
+          <text style="font-size:26rpx;font-weight:500;">{{item.remark}}</text>
+        </view>
+      </view>
+
+      <!-- 取消按钮 -->
+      <view wx:if="{{item.status === 'confirmed'}}" class="flex" style="justify-content:flex-end;margin-top:20rpx;padding-top:20rpx;border-top:1rpx solid #F0F0F0;">
+        <view class="cancel-btn" data-id="{{item._id}}" bindtap="onCancelReservation">取消预约</view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,77 @@
+/* 个人中心样式 */
+
+.page {
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+/* 用户信息区 */
+.user-section {
+  background: linear-gradient(135deg, #ff6b35, #ff8f60);
+  padding: 60rpx 30rpx 40rpx;
+}
+
+.user-info {
+  align-items: center;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255,255,255,0.5);
+  background: #eee;
+}
+
+.user-text {
+  margin-left: 24rpx;
+}
+
+.user-name {
+  font-size: 36rpx;
+  color: #fff;
+  font-weight: bold;
+  display: block;
+}
+
+.user-id {
+  color: rgba(255,255,255,0.7);
+  margin-top: 8rpx;
+}
+
+.login-area {
+  text-align: center;
+}
+
+.login-btn {
+  background: rgba(255,255,255,0.2);
+  border: 2rpx solid rgba(255,255,255,0.5);
+  border-radius: 40rpx;
+  color: #fff;
+  font-size: 30rpx;
+  padding: 16rpx 0;
+  width: 60%;
+}
+
+/* 功能菜单 */
+.menu-section {
+  margin: 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.menu-item {
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+  font-size: 28rpx;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.arrow {
+  font-size: 36rpx;
+  color: #ccc;
+  font-weight: 300;
+}

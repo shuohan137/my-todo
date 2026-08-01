@@ -1,0 +1,40 @@
+<!-- 订单中心 — 多门店版 -->
+<wxs src="../../utils/format.wxs" module="fmt" />
+
+<view class="page">
+  <view class="order-header">
+    <text class="order-title">我的订单</text>
+    <text wx:if="{{storeName}}" class="text-sm" style="color:#888;">{{storeName}}</text>
+  </view>
+
+  <scroll-view class="order-body scrollbar-hide" scroll-y>
+    <view wx:if="{{orders.length === 0}}" class="empty-tip">
+      <text style="font-size:80rpx;">🍱</text>
+      <text style="margin-top:20rpx;font-size:28rpx;">暂无订单记录</text>
+      <text style="font-size:24rpx;margin-top:8rpx;">去挑选美食吧～</text>
+    </view>
+
+    <view wx:for="{{orders}}" wx:key="_id" class="order-card card" data-order="{{item}}" bindtap="onOrderTap">
+      <view class="flex-between" style="margin-bottom:20rpx;">
+        <view>
+          <text class="order-shop">{{item.storeName || '老街味道'}}</text>
+          <text class="order-id text-sm text-gray">#{{item._id}} · 刚刚</text>
+        </view>
+        <text class="order-status status-{{item.status}}" style="color:{{fmt.statusClass(item.status)}};">状态</text>
+      </view>
+
+      <view wx:for="{{item.items}}" wx:for-item="dish" wx:key="dishId" class="order-dish-row flex-between">
+        <text class="text-gray" style="font-size:26rpx;">{{dish.name}} × {{dish.quantity}}</text>
+        <text class="text-gray" style="font-size:26rpx;">¥{{fmt.formatPrice2(dish.price * dish.quantity)}}</text>
+      </view>
+
+      <view class="flex-between" style="margin-top:20rpx;padding-top:20rpx;border-top:1rpx solid #F0F0F0;">
+        <view>
+          <text class="text-gray" style="font-size:26rpx;">实付 </text>
+          <text class="text-primary" style="font-size:28rpx;font-weight:700;">¥{{fmt.formatPrice2(item.totalPrice)}}</text>
+        </view>
+        <view class="reorder-btn" catchtap="onReorder">再来一单</view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

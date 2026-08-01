@@ -1,0 +1,94 @@
+<!-- 订单确认页 -->
+<view class="page">
+
+  <!-- 就餐方式 -->
+  <view class="section card">
+    <text class="section-title">就餐方式</text>
+    <view class="mode-row flex">
+      <view
+        class="mode-option {{orderMode === 'dine_in' ? 'active' : ''}}"
+        data-mode="dine_in"
+        bindtap="onModeChange"
+      >堂食</view>
+      <view
+        class="mode-option {{orderMode === 'takeout' ? 'active' : ''}}"
+        data-mode="takeout"
+        bindtap="onModeChange"
+      >外卖</view>
+    </view>
+
+    <!-- 堂食：桌号 -->
+    <view wx:if="{{orderMode === 'dine_in'}}" class="mt-20">
+      <text class="input-label">桌号</text>
+      <input class="input-box" placeholder="请输入桌号（如A05）" value="{{tableNo}}" bindinput="onTableNoInput" />
+    </view>
+
+    <!-- 外卖：地址 -->
+    <view wx:if="{{orderMode === 'takeout'}}" class="mt-20" bindtap="onSelectAddress">
+      <view wx:if="{{selectedAddress}}" class="address-card flex-between">
+        <view>
+          <text class="address-name">{{selectedAddress.name}} {{selectedAddress.phone}}</text>
+          <text class="address-detail text-sm text-gray">{{selectedAddress.detail}}</text>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+      <view wx:else class="no-address">
+        <text>请添加收货地址 ›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单明细 -->
+  <view class="section card">
+    <text class="section-title">订单明细</text>
+    <view wx:for="{{cartItems}}" wx:key="dishId" class="order-item">
+      <view class="flex-between">
+        <text>{{item.name}}</text>
+        <text>x{{item.quantity}}</text>
+      </view>
+      <view class="flex-between text-sm text-gray">
+        <text wx:if="{{item.specText}}">{{item.specText}}</text>
+        <text wx:else></text>
+        <text>¥{{(item.price / 100).toFixed(2)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="section card">
+    <text class="section-title">备注</text>
+    <textarea class="remark-input" placeholder="如有特殊要求请备注（如：不要香菜）" value="{{remark}}" bindinput="onRemarkInput" />
+  </view>
+
+  <!-- 费用明细 -->
+  <view class="section card">
+    <text class="section-title">费用明细</text>
+    <view class="fee-row flex-between">
+      <text>菜品小计</text>
+      <text>¥{{(subtotal / 100).toFixed(2)}}</text>
+    </view>
+    <view wx:if="{{orderMode === 'takeout'}}" class="fee-row flex-between">
+      <text>配送费</text>
+      <text>¥{{(deliveryFee / 100).toFixed(2)}}</text>
+    </view>
+    <view wx:if="{{packingFee > 0}}" class="fee-row flex-between">
+      <text>打包费</text>
+      <text>¥{{(packingFee / 100).toFixed(2)}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="fee-row flex-between text-bold">
+      <text>合计</text>
+      <text class="text-price text-lg">¥{{(finalTotal / 100).toFixed(2)}}</text>
+    </view>
+  </view>
+
+  <!-- 底部提交 -->
+  <view class="bottom-bar">
+    <view class="flex-between">
+      <text>应付：<text class="text-price text-xl">¥{{(finalTotal / 100).toFixed(2)}}</text></text>
+      <button class="btn-primary" bindtap="onSubmitOrder" loading="{{submitting}}" disabled="{{submitting}}">
+        {{submitting ? '提交中...' : '立即支付'}}
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,196 @@
+.todoItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #fafafa;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: all 0.2s;
+  animation: slideIn 0.25s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.todoItem:hover {
+  background: #fff;
+  border-color: #d1d5db;
+}
+
+.todoItem.completed {
+  background: #f9fafb;
+  border-color: #eceff1;
+}
+
+.todoItem.completed .todoText {
+  text-decoration: line-through;
+  color: #b0b7c3;
+}
+
+/* Custom checkbox */
+.checkWrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.checkWrapper input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 2px solid #d1d5db;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  margin: 0;
+}
+
+.checkWrapper input[type='checkbox']:checked {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.checkWrapper input[type='checkbox']:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Priority badge */
+.priorityBadge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s, opacity 0.15s;
+  border: 1px solid transparent;
+}
+
+.priorityBadge:hover {
+  transform: scale(1.08);
+  opacity: 0.85;
+}
+
+.priorityBadge.urgent {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.priorityBadge.high {
+  background: #fff7ed;
+  color: #ea580c;
+  border-color: #fed7aa;
+}
+
+.priorityBadge.medium {
+  background: #fefce8;
+  color: #ca8a04;
+  border-color: #fef08a;
+}
+
+.priorityBadge.low {
+  background: #f9fafb;
+  color: #6b7280;
+  border-color: #e5e7eb;
+}
+
+/* Text */
+.todoText {
+  flex: 1;
+  font-size: 15px;
+  cursor: pointer;
+  word-break: break-word;
+  user-select: none;
+  min-width: 0;
+}
+
+.todoText[contenteditable='true'] {
+  outline: 2px solid var(--primary);
+  border-radius: 4px;
+  padding: 2px 6px;
+  background: #fff;
+  cursor: text;
+  user-select: text;
+}
+
+/* Due date */
+.dueDateInput {
+  flex-shrink: 0;
+  width: 115px;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: inherit;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.dueDateInput.hasDate {
+  color: var(--text);
+}
+
+.dueDateInput.noDate {
+  color: #c4c4c4;
+}
+
+.dueDateInput.overdue {
+  color: var(--danger);
+  border-color: var(--danger);
+  background: #fef2f2;
+}
+
+/* Actions */
+.todoActions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.btnIcon {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  color: #9ca3af;
+  font-family: inherit;
+}
+
+.btnEdit:hover {
+  background: #eef2ff;
+  color: var(--primary);
+}
+
+.btnDelete:hover {
+  background: #fef2f2;
+  color: var(--danger);
+}

@@ -1,0 +1,135 @@
+<!-- 餐位预订页 -->
+<wxs src="../../utils/format.wxs" module="fmt" />
+
+<view class="page">
+
+  <!-- 预订成功 -->
+  <view wx:if="{{reserved}}" class="success-section">
+    <text style="font-size:100rpx;">✅</text>
+    <text class="success-title">预订成功！</text>
+    <text class="success-sub">您的餐位已确认，请按时到店</text>
+
+    <view class="reservation-card card">
+      <view class="res-row flex-between">
+        <text class="text-gray">预订编号</text>
+        <text class="text-bold">#{{reservationId}}</text>
+      </view>
+      <view class="res-row flex-between">
+        <text class="text-gray">门店</text>
+        <text>{{storeName}}</text>
+      </view>
+      <view class="res-row flex-between">
+        <text class="text-gray">桌位</text>
+        <text class="text-primary text-bold">{{selectedTable.name}} ({{selectedTable.type}})</text>
+      </view>
+      <view class="res-row flex-between">
+        <text class="text-gray">日期</text>
+        <text>{{form.date}} {{form.time}}</text>
+      </view>
+      <view class="res-row flex-between">
+        <text class="text-gray">人数</text>
+        <text>{{form.guests}} 人</text>
+      </view>
+    </view>
+
+    <button class="btn-primary done-btn" bindtap="onDone">完成</button>
+  </view>
+
+  <!-- 预订表单 -->
+  <view wx:else>
+    <scroll-view class="form-body" scroll-y>
+
+      <!-- 桌位选择区 -->
+      <view class="section">
+        <text class="section-title">选择桌位</text>
+
+        <!-- 类型筛选 -->
+        <view class="filter-row">
+          <view wx:for="{{[{key:'all',label:'全部'},{key:'hall',label:'大厅'},{key:'booth',label:'卡座'},{key:'balcony',label:'阳台'},{key:'private',label:'包厢'}]}}" wx:key="key" class="filter-chip {{filterType === item.key ? 'active' : ''}}" data-type="{{item.key}}" bindtap="onFilterChange">{{item.label}}</view>
+        </view>
+
+        <!-- 桌位网格 -->
+        <view class="table-grid">
+          <view wx:for="{{tables}}" wx:key="_id" wx:for-item="t"
+            class="table-cell
+            {{t.status === 'occupied' ? 'occupied' : ''}}
+            {{t.status === 'reserved' ? 'reserved' : ''}}
+            {{selectedTable && selectedTable._id === t._id ? 'selected' : ''}}
+            {{t.status === 'free' ? 'free' : ''}}"
+            data-id="{{t._id}}"
+            bindtap="onSelectTable"
+          >
+            <text class="table-cell-name">{{t.name}}</text>
+            <text class="table-cell-type">{{t.type}}</text>
+            <text class="table-cell-cap">{{t.capacity}}人</text>
+            <text wx:if="{{t.minSpend}}" class="table-cell-min text-primary">低消¥{{t.minSpend}}</text>
+            <text wx:if="{{t.status === 'occupied'}}" class="table-cell-status text-gray">已占用</text>
+            <text wx:if="{{t.status === 'reserved'}}" class="table-cell-status" style="color:#FFA000;">已预订</text>
+            <text wx:if="{{t.status === 'free'}}" class="table-cell-status free-tag">可选</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 已选桌位 -->
+      <view wx:if="{{selectedTable}}" class="section">
+        <view class="selected-bar flex-between">
+          <view>
+            <text class="text-bold">已选：{{selectedTable.name}} ({{selectedTable.type}})</text>
+            <text class="text-sm text-gray" style="margin-left:16rpx;">{{selectedTable.capacity}}人位</text>
+            <text wx:if="{{selectedTable.minSpend}}" class="text-sm text-primary" style="margin-left:12rpx;">最低消费¥{{selectedTable.minSpend}}</text>
+          </view>
+          <text class="clear-link" bindtap="onClearTable">重选</text>
+        </view>
+      </view>
+
+      <!-- 预订信息 -->
+      <view class="section">
+        <text class="section-title">预订信息</text>
+
+        <view class="form-group">
+          <text class="form-label">预订人姓名 *</text>
+          <input class="form-input" value="{{form.name}}" placeholder="请输入姓名" bindinput="onNameInput" />
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">联系电话 *</text>
+          <input class="form-input" type="number" value="{{form.phone}}" placeholder="请输入手机号" maxlength="11" bindinput="onPhoneInput" />
+        </view>
+
+        <view class="form-row flex gap-16">
+          <view class="form-group" style="flex:1;">
+            <text class="form-label">预订日期</text>
+            <input class="form-input" type="date" value="{{form.date}}" bindchange="onDateChange" />
+          </view>
+          <view class="form-group" style="flex:1;">
+            <text class="form-label">预订时间</text>
+            <input class="form-input" type="time" value="{{form.time}}" bindchange="onTimeChange" />
+          </view>
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">就餐人数</text>
+          <view class="guests-stepper flex">
+            <view class="g-btn {{form.guests <= 1 ? 'disabled' : ''}}" bindtap="onGuestsMinus">−</view>
+            <text class="g-num">{{form.guests}} 人</text>
+            <view class="g-btn" bindtap="onGuestsPlus">+</view>
+          </view>
+        </view>
+
+        <view class="form-group">
+          <text class="form-label">备注（选填）</text>
+          <textarea class="form-textarea" value="{{form.remark}}" placeholder="如有特殊需求请填写（如：需要宝宝椅、生日布置等）" bindinput="onRemarkInput" />
+        </view>
+      </view>
+
+      <view style="height:160rpx;"></view>
+    </scroll-view>
+
+    <!-- 底部提交 -->
+    <view class="bottom-bar">
+      <button class="btn-primary submit-btn" bindtap="onSubmit" loading="{{submitting}}" disabled="{{submitting || !selectedTable}}">
+        {{submitting ? '提交中...' : '确认预订'}}
+      </button>
+    </view>
+  </view>
+</view>

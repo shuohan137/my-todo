@@ -1,0 +1,96 @@
+<!-- 智能地址表单组件 -->
+<wxs src="../../utils/format.wxs" module="fmt" />
+
+<view class="form-mask" wx:if="{{visible}}" bindtap="onCancel">
+  <view class="form-panel" catchtap="onStopPropagation">
+    <view class="form-header">
+      <text class="form-title">{{editAddress ? '编辑地址' : '新增地址'}}</text>
+      <view class="form-close" bindtap="onCancel">✕</view>
+    </view>
+
+    <scroll-view class="form-body" scroll-y>
+      <!-- 智能识别区 -->
+      <view class="smart-section">
+        <view class="smart-header flex-between">
+          <text class="smart-title">📋 智能识别</text>
+          <text class="smart-desc text-sm text-gray">粘贴地址文本自动识别</text>
+        </view>
+        <textarea
+          class="smart-input"
+          value="{{pasteText}}"
+          placeholder="粘贴地址文本，如：&#10;张三 13800138000 北京市朝阳区xxx小区3栋501&#10;&#10;支持识别：收货人姓名、手机号、详细地址"
+          bindinput="onPasteInput"
+          auto-height
+          maxlength="500"
+        />
+        <view class="smart-btn" bindtap="onParseAddress">
+          <text>🔍 智能识别</text>
+        </view>
+      </view>
+
+      <!-- 分割线 -->
+      <view class="form-divider">
+        <text class="divider-text">识别结果 / 手动填写</text>
+      </view>
+
+      <!-- 收货人 -->
+      <view class="form-group">
+        <text class="form-label">收货人 *</text>
+        <input class="form-input" value="{{name}}" placeholder="请输入收货人姓名" bindinput="onNameInput" />
+      </view>
+
+      <!-- 手机号 -->
+      <view class="form-group">
+        <text class="form-label">手机号 *</text>
+        <input class="form-input" type="number" value="{{phone}}" placeholder="请输入手机号" maxlength="11" bindinput="onPhoneInput" />
+      </view>
+
+      <!-- 详细地址 -->
+      <view class="form-group">
+        <text class="form-label">详细地址 *</text>
+        <textarea class="form-textarea" value="{{detail}}" placeholder="省/市/区/街道/门牌号" bindinput="onDetailInput" auto-height />
+      </view>
+
+      <!-- 地址标签 -->
+      <view class="form-group">
+        <text class="form-label">地址标签</text>
+        <view class="tag-row">
+          <view
+            wx:for="{{tagOptions}}"
+            wx:key="key"
+            class="tag-chip {{tag === item.key ? 'active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onTagTap"
+          >{{item.label}}</view>
+          <view class="tag-chip custom {{showCustomTag ? 'active' : ''}}" bindtap="onCustomTag">
+            {{showCustomTag ? '✏️ ' + (customTag || '自定义') : '✏️ 自定义'}}
+          </view>
+        </view>
+        <input
+          wx:if="{{showCustomTag}}"
+          class="form-input mt-10"
+          value="{{customTag}}"
+          placeholder="输入自定义标签（如：外婆家）"
+          bindinput="onCustomTagInput"
+          maxlength="10"
+        />
+      </view>
+
+      <!-- 默认地址 -->
+      <view class="form-group">
+        <view class="default-row flex-between" bindtap="onDefaultToggle">
+          <text>设为默认地址</text>
+          <view class="toggle-switch {{isDefault ? 'on' : ''}}">
+            <view class="toggle-knob {{isDefault ? 'on' : ''}}"></view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 底部按钮 -->
+    <view class="form-footer">
+      <button class="btn-cancel" bindtap="onCancel">取消</button>
+      <button class="btn-save" bindtap="onSave">保存地址</button>
+    </view>
+  </view>
+</view>
